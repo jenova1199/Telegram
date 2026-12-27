@@ -49,8 +49,14 @@ jobs:
             "ndk;27.2.12479018" \
             "cmake;3.22.1"
 
+      - name: Disable obfuscation (official package, unobfuscated)
+        run: |
+          sed -i 's/minifyEnabled true/minifyEnabled false/' TMessagesProj_App/build.gradle
+          sed -i 's/shrinkResources true/shrinkResources false/' TMessagesProj_App/build.gradle
+          grep -n -E 'minifyEnabled|shrinkResources' TMessagesProj_App/build.gradle
+
       - name: Build unobfuscated APK
-        run: ./gradlew :TMessagesProj_App:assembleAfatDebug --stacktrace
+        run: ./gradlew :TMessagesProj_App:assembleAfatRelease --stacktrace
 
       - name: Collect APK
         run: |
